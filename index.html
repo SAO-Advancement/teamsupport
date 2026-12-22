@@ -1,0 +1,276 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Advancement Team Assistant</title>
+<meta name="claude:search" content="An intranet help site for an advancement office team. Staff search every link, board, guide and form in one box, or browse five areas: gifts and pipeline, the JAMES CRM, task boards, donor collateral, and admin and travel. Deep aubergine header with dotted orbit artwork over a white page; like a team help center or staff portal.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#0f0a1c);--ink:light-dark(#17112a,#eeeaff);--mute:light-dark(#5b5470,#a9a2c2);--line:light-dark(#e4dff2,#2a2240);--soft:light-dark(#f4f1ff,#181229);--deep:#1d1433;--acc:light-dark(#5b3fe0,#a593ff);--hot:#ff6b4a}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Instrument Sans",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{line-height:1.1;margin:0}a{color:var(--acc)}
+.wrap{max-width:1240px;margin:0 auto;padding:0 20px}
+.scroll{overflow-x:auto}.scroll a{flex:none}html{scroll-padding-top:72px}
+:focus-visible{outline:3px solid var(--hot);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;color:var(--mute)}.stack td:empty{display:none}}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+
+<style>
+header{background:var(--deep);color:#fff;position:sticky;top:0;z-index:5}
+.bar{display:flex;align-items:center;gap:20px;min-height:60px}
+.brand{font-weight:700;font-size:17px;color:#fff;text-decoration:none;white-space:nowrap}
+.brand span{color:#c9bcff;font-weight:500}
+nav{display:flex;gap:4px;margin-left:auto}
+nav a{color:#e4ddff;text-decoration:none;padding:10px 12px;border-radius:8px;font-size:15px;white-space:nowrap;min-height:44px;display:flex;align-items:center}
+nav a:hover{background:#2e2350}nav a[aria-current=page]{background:#fff;color:var(--deep);font-weight:600}
+@media(max-width:900px){.bar{flex-wrap:wrap;gap:0;padding-top:8px}nav{margin-left:0;width:100%;padding-bottom:8px}}
+</style>
+<header>
+  <div class="wrap bar">
+    <a class="brand" href="#home">SAO Advancement <span>Team Assistant</span></a>
+    <nav class="scroll" id="nav" aria-label="Sections"></nav>
+  </div>
+</header>
+
+<style>
+.hero{background:var(--deep);color:#fff;overflow:hidden}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);align-items:center;gap:24px;padding-top:40px;padding-bottom:44px}
+.hero h1{font-size:clamp(32px,5vw,52px);line-height:1.05;font-weight:700}
+.hero p{color:#d6cdfa;max-width:56ch;margin:14px 0 22px}
+.search{position:relative}
+.search input{width:100%;font:inherit;font-size:17px;padding:16px 18px 16px 50px;border-radius:12px;border:0;background:#fff;color:#17112a;min-height:56px}
+.search svg{position:absolute;left:16px;top:50%;translate:0 -50%;color:#5b3fe0}
+.hint{font-size:14px;color:#b8acec;margin-top:10px}
+.hint button{background:#2e2350;color:#fff;border:0;border-radius:99px;padding:6px 12px;margin:4px 4px 0 0;font:inherit;font-size:14px;cursor:pointer;min-height:32px}
+.orbit{width:100%;height:auto;max-height:340px}
+@media(max-width:760px){.hero .wrap{grid-template-columns:1fr}.orbit{max-height:170px;order:-1}}
+</style>
+<section class="hero" id="hero">
+  <div class="wrap">
+    <div>
+      <h1 id="h1">How can we help you?</h1>
+      <p id="lede">Every board, form, guide and login the Advancement team uses, in one place. Search, or pick an area above.</p>
+      <div class="search">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg>
+        <input id="q" type="search" placeholder="Try “new proposal”, “travel”, “gift entry”…" aria-label="Search all resources" autocomplete="off">
+      </div>
+      <div class="hint">Popular: <span id="pop"></span></div>
+    </div>
+    <svg class="orbit" viewBox="0 0 400 300" aria-hidden="true">
+      <g fill="none" stroke-linecap="round" stroke-width="3.2">
+        <ellipse cx="200" cy="150" rx="180" ry="62" stroke="#8f7cf2" stroke-dasharray="0 9" transform="rotate(-18 200 150)"/>
+        <ellipse cx="200" cy="150" rx="150" ry="98" stroke="#b6a8ff" stroke-dasharray="0 8" transform="rotate(24 200 150)"/>
+        <ellipse cx="200" cy="150" rx="112" ry="112" stroke="#6f59e6" stroke-dasharray="0 7"/>
+        <ellipse cx="200" cy="150" rx="70" ry="30" stroke="#d9d0ff" stroke-dasharray="0 6" transform="rotate(-40 200 150)"/>
+      </g>
+      <circle cx="200" cy="150" r="22" fill="#fff"/><circle cx="200" cy="150" r="34" fill="none" stroke="#fff" stroke-opacity=".25" stroke-width="10"/>
+      <circle cx="336" cy="96" r="7" fill="#ff6b4a"/><circle cx="96" cy="228" r="5" fill="#fff"/><circle cx="292" cy="236" r="4" fill="#c9bcff"/>
+    </svg>
+  </div>
+</section>
+
+<style>
+main{padding:36px 0 56px}
+.sec{margin-bottom:40px}
+.sec>h2{font-size:24px;margin-bottom:6px}
+.sec>p{color:var(--mute);margin:0 0 16px;max-width:70ch}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,270px),1fr));gap:14px}
+.card{display:flex;flex-direction:column;gap:6px;padding:18px;border:1px solid var(--line);border-radius:14px;text-decoration:none;color:var(--ink);background:var(--bg);transition:border-color .15s,transform .15s}
+.card:hover{border-color:var(--acc);transform:translateY(-2px)}
+.card b{font-size:17px;color:var(--ink)}
+.card small{font-size:14px;color:var(--mute)}
+.card .tag{font-size:13px;color:var(--acc);font-weight:600}
+.card.big{background:var(--soft);border-color:transparent}
+.card.big b{font-size:20px}
+.quick{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr));gap:10px}
+.quick a{background:var(--acc);color:#fff;text-decoration:none;font-weight:600;padding:14px 16px;border-radius:12px;min-height:56px;display:flex;align-items:center;justify-content:space-between;gap:8px}
+:root .quick a{color:light-dark(#fff,#140d26)}
+.quick a:hover{filter:brightness(1.1)}
+.note{background:var(--soft);border-radius:12px;padding:14px 16px;font-size:15px;color:var(--mute);margin-top:12px}
+.note b{color:var(--ink)}
+.banner{display:flex;flex-wrap:wrap;align-items:center;gap:12px 24px;justify-content:space-between;background:var(--soft);border-radius:16px;padding:22px 24px;margin-bottom:40px}
+.banner h2{font-size:22px}.banner p{margin:4px 0 0;color:var(--mute);max-width:60ch}
+.pill{display:inline-block;background:var(--hot);color:#fff;font-size:13px;font-weight:700;border-radius:99px;padding:2px 10px;margin-right:8px;vertical-align:middle}
+.btn{background:var(--deep);color:#fff;text-decoration:none;font-weight:600;padding:12px 18px;border-radius:10px;min-height:44px;display:inline-flex;align-items:center}
+:root[data-theme=dark] .btn{background:#fff;color:var(--deep)}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]) .btn{background:#fff;color:var(--deep)}}
+table{width:100%;border-collapse:collapse;font-size:15px}
+th{text-align:left;font-size:13px;color:var(--mute);font-weight:600;padding:8px 10px;border-bottom:2px solid var(--line)}
+td{padding:12px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+.vis{font-size:13px;font-weight:600;border-radius:99px;padding:2px 10px;white-space:nowrap}
+.vis.pub{background:light-dark(#e3f7ec,#123323);color:light-dark(#11663a,#7fe0a8)}
+.vis.priv{background:light-dark(#ffe9e3,#3a1a12);color:light-dark(#a3381c,#ffab94)}
+.filters{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:12px}
+.filters button{font:inherit;font-size:14px;border:1px solid var(--line);background:var(--bg);color:var(--ink);border-radius:99px;padding:8px 14px;min-height:40px;cursor:pointer}
+.filters button[aria-pressed=true]{background:var(--acc);border-color:var(--acc);color:light-dark(#fff,#140d26)}
+details{border:1px solid var(--line);border-radius:12px;padding:4px 16px;margin-top:14px}
+summary{cursor:pointer;font-weight:600;padding:10px 0;min-height:44px;display:flex;align-items:center}
+details ul{margin:0 0 12px;padding-left:20px;columns:2 220px}
+details li{margin:4px 0}
+.empty{padding:30px;text-align:center;color:var(--mute);border:1px dashed var(--line);border-radius:14px}
+</style>
+<main><div class="wrap" id="view" aria-live="polite"></div></main>
+
+<style>
+footer{background:var(--deep);color:#e4ddff;padding:36px 0}
+footer .wrap{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:20px 32px}
+footer h3{font-size:18px;color:#fff;margin-bottom:8px}
+footer a{color:#fff}
+footer p{margin:4px 0;font-size:15px}
+footer .small{color:#a99de0;font-size:13px}
+</style>
+<footer id="contact">
+  <div class="wrap">
+    <div><h3>Need help?</h3><p>Advancement Operations is happy to walk you through any process or add something to this site.</p></div>
+    <div><h3>Talk to us</h3>
+      <p><a href="https://calendar.app.google/8zvWB7Cpg9xo1DSq5">Schedule a meeting</a></p>
+      <p><a href="https://chat.google.com/room/AAQACi8ZTvI?cls=7">Live chat (Google Chat)</a></p>
+    </div>
+    <div><h3>Email &amp; phone</h3>
+      <p><a href="mailto:jason.araujo@cfa.harvard.edu">jason.araujo@cfa.harvard.edu</a></p>
+      <p>617.496.7581 or 617.702.6915</p>
+    </div>
+    <div><h3>Team files</h3><p><a href="https://sinet-my.sharepoint.com/:f:/r/personal/araujoj_si_edu/Documents/Advancement%20Team%20Folder?csf=1&web=1&e=JIh7oE">Advancement Team Folder (SI OneDrive)</a></p><p class="small">For Advancement Office personnel. Some links need a Smithsonian, CfA or Monday.com sign-in.</p></div>
+  </div>
+</footer>
+
+<script>
+{
+const M='https://saocfa.monday.com/boards/', D='https://drive.google.com/file/d/', OLD='https://sites.google.com/cfa.harvard.edu/oateamhelpcenter/';
+const AREAS=[
+ {id:'gifts',name:'Gifts & pipeline',lede:'Proposals, the major gift pipeline, gift operations and stewardship reporting.'},
+ {id:'james',name:'JAMES (CRM)',lede:'JAMES is live. Log in, find a quick reference guide, or watch a training recording.'},
+ {id:'tasks',name:'Task boards',lede:'All Advancement Operations work is tracked on Monday.com. Find the right board for your request.'},
+ {id:'collateral',name:'Donor collateral',lede:'Current Flipbooks on the SAO Advancement Flipsnack account. Check public or private before sharing.'},
+ {id:'admin',name:'Admin & travel',lede:'Travel requests, Advisory Board actions, SWAG, and how-to guides for everyday admin.'}
+];
+/* a: area, g: group, t: title, d: description, u: url, k: extra search words, q: quick action */
+const L=[
+ {a:'gifts',g:'Major gift pipeline',t:'Enter a new proposal',d:'Monday form for adding a new MGO proposal to the pipeline.',u:'https://forms.monday.com/forms/900625fb9b8959b811106d600488436c?r=use1',k:'form submit opportunity ask',q:1},
+ {a:'gifts',g:'Major gift pipeline',t:'MGO pipeline board',d:'View and update the Major Gift Officer pipeline on Monday.com.',u:M+'18422256778',k:'monday update prospects'},
+ {a:'gifts',g:'Major gift pipeline',t:'MGO pipeline (Excel version)',d:'Spreadsheet copy of the pipeline in Google Drive.',u:'https://docs.google.com/spreadsheets/d/1of6A9QdMKq7UCJhfXsKhdqzNeZQz_TQ3/edit?usp=drive_link&ouid=113820886317324812471&rtpof=true&sd=true',k:'spreadsheet xlsx'},
+ {a:'gifts',g:'Reporting & stewardship',t:'Stewardship report deadlines',d:'Required gift stewardship reports to donors, managed with the Director of Advancement.',u:M+'18078324211',k:'donor report due dates'},
+ {a:'gifts',g:'Reporting & stewardship',t:'Advancement reporting board',d:'Recurring and one-off report requests: pipeline updates, OSP gift tracking, budget reporting.',u:M+'18077648761',k:'osp budget reports'},
+ {a:'gifts',g:'Gift operations',t:'Gift Management page (current site)',d:'Gift operations content on the existing Google Site.',u:OLD+'gift-management',k:'gift processing'},
+ {a:'james',g:'Get in',t:'Log in to JAMES',d:'Smithsonian Salesforce: the Advancement CRM that replaced PANDA.',u:'https://smithsonian.my.salesforce.com/',k:'salesforce crm login',q:1},
+ {a:'james',g:'Get in',t:'SI Advancement JAMES page',d:'Smithsonian-wide JAMES news and resources on SharePoint (Prism).',u:'https://sinet.sharepoint.com/sites/Prism-OA/SitePages/Advancement-CRM.aspx',k:'sharepoint prism'},
+ {a:'james',g:'Get in',t:'May user group presentation',d:'SAO JAMES user group slides.',u:'https://docs.google.com/presentation/d/1FJNanayAbuEwJGego6xWdKO-Cr-V6mSX/edit?usp=drive_link&ouid=113820886317324812471&rtpof=true&sd=true',k:'slides'},
+ {a:'james',g:'Quick reference: gift entry',t:'Outright gifts',d:'Entering one-time gifts.',u:D+'1GlDLMAeEYHio_PJJhnP6Ks6ncMO75lFW/view',k:'qrg gift entry'},
+ {a:'james',g:'Quick reference: gift entry',t:'Gift commitments',d:'Entering pledges and commitments.',u:D+'1O-AVnBEwjwnxHbFXuvgcC910GiKWhOPb/view',k:'qrg pledge'},
+ {a:'james',g:'Quick reference: gift entry',t:'Commitment payments',d:'Applying payments to an existing commitment.',u:D+'1-agzzHy7Rxz0YVCN5Y0YCEB-FGEuEUFZ/view',k:'qrg pledge payment'},
+ {a:'james',g:'Quick reference: gift entry',t:'Stripe batching process',d:'Batching online Stripe gifts.',u:D+'1guIXbdzSD_4ODc5yYV-fHvydo7zal13c/view',k:'qrg online credit card batch'},
+ {a:'james',g:'Quick reference: gift entry',t:'Gift membership enrollment',d:'Gifts that enroll a donor in a membership.',u:D+'1b2bN_qVYUOJCxqgLQafVBJK7dFDiF36t/view',k:'qrg member'},
+ {a:'james',g:'Quick reference: gift entry',t:'Gift to dues (source FRU)',d:'Moving gift amounts to dues.',u:D+'1kesAv155E3YSD_G6-sTLCAUB5tLX7qGc/view',k:'qrg fru'},
+ {a:'james',g:'Quick reference: gift entry',t:'Import staging and direct key',d:'Importing and keying records.',u:D+'1qotyQmk3oJgcn8KE0U_flshuw1-p1Y-q/view',k:'qrg import'},
+ {a:'james',g:'Quick reference: gift entry',t:'Transaction approver',d:'Approving transactions (training attendee guide).',u:D+'1stwZ7GVGOM2rVGzywhnAYo3LN2UhgQxe/view',k:'qrg approval'},
+ {a:'james',g:'Quick reference: prospects & activity',t:'Major gift opportunities and prospect management',d:'Working opportunities and prospects.',u:D+'1ElwdDt4uzKw5N2Jie8SNIBJleJABfw8Z/view',k:'qrg mgo pipeline'},
+ {a:'james',g:'Quick reference: prospects & activity',t:'Activities: contact reports, calls, tasks, events',d:'Logging donor activity.',u:D+'1iU8hnQBKNuxjjAM3QtbWwzR3hFzE9G0b/view',k:'qrg contact report'},
+ {a:'james',g:'Quick reference: using JAMES',t:'Navigation for Advancement',d:'Finding your way around.',u:D+'1zyoY0WjmwENpgLZExbszPhHle9_LQvf0/view',k:'qrg basics'},
+ {a:'james',g:'Quick reference: using JAMES',t:'List views for Advancement',d:'Saved views and filters.',u:D+'1H3Hi5_3lYLOcD1cs7aRColL9rsEXW1OE/view',k:'qrg'},
+ {a:'james',g:'Quick reference: using JAMES',t:'Salesforce report basics',d:'Building and running reports.',u:D+'1b2IiunySM9UsNIguXj2LZ4tI1-B-es60/view',k:'qrg reports'},
+ {a:'james',g:'Quick reference: using JAMES',t:'Inventory and items',d:'Managing inventory items.',u:D+'1x1QNaBfYRDNaFj05WAbqRSjGXVKhgT9Q/view',k:'qrg'},
+ {a:'james',g:'Quick reference: using JAMES',t:'Glossary for Advancement',d:'JAMES terms explained.',u:D+'1rwuKRChup4-qPhcN-CMvlCPc7Fh4Y25u/view',k:'qrg definitions'},
+ {a:'james',g:'Training recordings',t:'Gift Management, part 1',d:'Teams recording. You may need to request access.',u:'https://teams.microsoft.com/l/meetingrecap?driveId=b%21OUM1CBNLBUKy2QXu5eFMqlXP_HQzmMlKn4BAtf-ng1IPC7g9ptkCSJ6_4QYIkRp7&driveItemId=01YJZPUHWW4XY22KO2XFEIKGFQJMZIVXRX&sitePath=https%3A%2F%2Fsinet-my.sharepoint.com%2F%3Av%3A%2Fg%2Fpersonal%2Fmeonoe_si_edu%2FIQDW5fGtKdq5SIUYsEsyit43AdQEcgGM9U4VWQs5YbTIPW0&fileUrl=https%3A%2F%2Fsinet-my.sharepoint.com%2F%3Av%3A%2Fg%2Fpersonal%2Fmeonoe_si_edu%2FIQDW5fGtKdq5SIUYsEsyit43AdQEcgGM9U4VWQs5YbTIPW0&threadType=Meeting&meetingType=Scheduled&subType=RecapSharingLink_RecapChiclet',k:'video training'},
+ {a:'james',g:'Training recordings',t:'Gift Management, part 2',d:'Teams recording. You may need to request access.',u:'https://teams.microsoft.com/l/meetingrecap?driveId=b%21OUM1CBNLBUKy2QXu5eFMqlXP_HQzmMlKn4BAtf-ng1IPC7g9ptkCSJ6_4QYIkRp7&driveItemId=01YJZPUHXNW7HPVTJK6FGIJ4IKYK42QE55&sitePath=https%3A%2F%2Fsinet-my.sharepoint.com%2F%3Av%3A%2Fg%2Fpersonal%2Fmeonoe_si_edu%2FIQDtt876zSrxTITxCsK5qBO9AeNzA6XYcH3Me9jB1aLEOwU&fileUrl=https%3A%2F%2Fsinet-my.sharepoint.com%2F%3Av%3A%2Fg%2Fpersonal%2Fmeonoe_si_edu%2FIQDtt876zSrxTITxCsK5qBO9AeNzA6XYcH3Me9jB1aLEOwU&threadType=Meeting&meetingType=Scheduled&subType=RecapSharingLink_RecapChiclet',k:'video training'},
+ {a:'james',g:'Training recordings',t:'Development Officer, part 1',d:'Teams recording. You may need to request access.',u:'https://teams.microsoft.com/l/meetingrecap?driveId=b%21OUM1CBNLBUKy2QXu5eFMqlXP_HQzmMlKn4BAtf-ng1IPC7g9ptkCSJ6_4QYIkRp7&driveItemId=01YJZPUHSNOJG52HWAFZFKLWYMJ3RQ5773&sitePath=https%3A%2F%2Fsinet-my.sharepoint.com%2F%3Av%3A%2Fg%2Fpersonal%2Fmeonoe_si_edu%2FIQBNck3dHsAuSqXbDE7jDv_7AUmFRucGffUTcDrja6sFq-0&fileUrl=https%3A%2F%2Fsinet-my.sharepoint.com%2F%3Av%3A%2Fg%2Fpersonal%2Fmeonoe_si_edu%2FIQBNck3dHsAuSqXbDE7jDv_7AUmFRucGffUTcDrja6sFq-0&threadType=Meeting&meetingType=Scheduled&subType=RecapSharingLink_RecapChiclet',k:'video training mgo'},
+ {a:'james',g:'Training recordings',t:'Development Officer, part 2',d:'Teams recording. You may need to request access.',u:'https://teams.microsoft.com/l/meetingrecap?driveId=b%21OUM1CBNLBUKy2QXu5eFMqlXP_HQzmMlKn4BAtf-ng1IPC7g9ptkCSJ6_4QYIkRp7&driveItemId=01YJZPUHRHNQFHK5IRGVBLTZNRPDTIFCWD&sitePath=https%3A%2F%2Fsinet-my.sharepoint.com%2F%3Av%3A%2Fg%2Fpersonal%2Fmeonoe_si_edu%2FIQAnbAp1dRE1QrnlsXjmgorDATT7sFOZg6dfWtQj5DZZRsM&fileUrl=https%3A%2F%2Fsinet-my.sharepoint.com%2F%3Av%3A%2Fg%2Fpersonal%2Fmeonoe_si_edu%2FIQAnbAp1dRE1QrnlsXjmgorDATT7sFOZg6dfWtQj5DZZRsM&threadType=Meeting&meetingType=Scheduled&subType=RecapSharingLink_RecapChiclet',k:'video training mgo'},
+ {a:'tasks',g:'Monday.com boards',t:'SAO Operations team task board',d:'The main board for actions that need time, resources or coordination, including tasks assigned outside the Ops team.',u:M+'9962604744',k:'request help ops',q:1},
+ {a:'tasks',g:'Monday.com boards',t:'Advancement travel',d:'Travel authorizations, vouchers and petty cash requests.',u:M+'18401599935',k:'trip voucher reimbursement'},
+ {a:'tasks',g:'Monday.com boards',t:'Advancement reporting',d:'Recurring and one-off reports: pipeline updates, OSP gift tracking, budget.',u:M+'18077648761',k:'reports osp budget'},
+ {a:'tasks',g:'Monday.com boards',t:'Stewardship report deadlines',d:'Gift stewardship reports owed to donors.',u:M+'18078324211',k:'donor report'},
+ {a:'tasks',g:'Monday.com boards',t:'Advisory Board actions',d:'Actions for the SAO Advisory Board, its members and committees.',u:M+'18084683913',k:'committee members'},
+ {a:'admin',g:'Travel',t:'Request or track travel',d:'Travel authorizations, vouchers and petty cash, on Monday.com.',u:M+'18401599935',k:'trip voucher petty cash',q:1},
+ {a:'admin',g:'Travel',t:'Travel Management page (current site)',d:'Travel content on the existing Google Site.',u:OLD+'travel-management',k:''},
+ {a:'admin',g:'Advisory Board',t:'Advisory Board action board',d:'Track actions for the Board, members and committees.',u:M+'18084683913',k:'committee'},
+ {a:'admin',g:'Advisory Board',t:'Advisory Board page (current site)',d:'Advisory Board content on the existing Google Site.',u:OLD+'advisory-board-management',k:''},
+ {a:'admin',g:'SWAG',t:'SWAG inventory (current site)',d:'Branded giveaways and inventory.',u:OLD+'swag-inventory',k:'merch giveaways gifts items'},
+ {a:'admin',g:'How-to guides',t:'Simple process guide',d:'Baseline steps for admin, purchasing, HR, travel and other internal actions.',u:'https://view.monday.com/18029563294-5b4dc737bd68c5a3d493fe890deb9280?r=use1',k:'purchasing hr procedures how to',q:1},
+ {a:'admin',g:'How-to guides',t:'Processing deadline guide',d:'How long actions with review steps take before final submission.',u:'https://view.monday.com/18029621505-8a5d42f6a2487ff8d5bbdb4a27c8bbaf?r=use1',k:'lead time turnaround'},
+ {a:'admin',g:'Team files',t:'Advancement Team Folder',d:'Shared team files on SI OneDrive.',u:'https://sinet-my.sharepoint.com/:f:/r/personal/araujoj_si_edu/Documents/Advancement%20Team%20Folder?csf=1&web=1&e=JIh7oE',k:'onedrive sharepoint documents'},
+];
+const FB=[
+ ['Clay Fellowship Program','Clay Fellow Stewardship Report 25-26','26-27-clay-fellow-stewardship-report',1],
+ ['25 Years of the Clay Postdoctoral Fellowship','Clay Fellowship Book','25-years-of-the-clay-postdoctoral-fellowship-uk36pu7wb1',1],
+ ['CfA Decadal Plan 2026–2036','A Decade of Discovery (April 2026 version)','cfa-decadal-plan-2026-2036-a-decade-of-discovery',1],
+ ['STARS','Smithsonian STARS program brochure','smithsonian-stars-program-brochure-pdf-7hfdqs3hp8',1],
+ ['STARS','STARS digital brochure','stars-digital-brochure',1],
+ ['STARS','Smithsonian STARS state by state','smithsonian-stars-state-by-state',1],
+ ['STARS','STARS impact report: Arizona pilot program','smithsonian-stars-impact-report-arizona-pilot-program',1],
+ ['SAO Corporate Outreach','Corporate outreach brochure','sao-corporate-outreach',0],
+ ['TEMPO','TEMPO – Strava','tempo-strava',0],
+ ['A Universe of Discovery','Director position endowment proposal','a-universe-of-discovery-proposal',0],
+ ['SAO South Yard presentation','SAO history presentation by Dr. Kurin, 8 April 2026','sao-south-yard-kurin-8-april',0],
+ ['Giving proposal','Bequest legacy proposal','gunnerson-giving-proposal-september-2026',0],
+ ['The Richard S. Perkin Legacy','Perkin endowment proposal','perkin-fund-proposal_v8',0],
+];
+const FBU=s=>'https://www.flipsnack.com/FFAFB87A9F7/'+s;
+FB.forEach(f=>L.push({a:'collateral',g:'Flipbooks',t:f[1],d:f[0]+' · '+(f[3]?'Public':'Private'),u:FBU(f[2]),k:'flipbook flipsnack brochure '+f[0]}));
+const WK=[['May 27','1pL-_ID4tHi9DaHGujbmH5Si9bUhO3jgS'],['May 19','1LcTTRuC5bYTYculZJDUWJahzeZO5We0z'],['May 13','1G1VKOsRXEDe_6xw-ZZMQfofb2ze76lSu'],['May 5','1Y2-XsxoqLhRvxte_j4JA2NcpI9mobcGk'],['April 28','17L4nua-xCmG9BQvcqOgVAUiO200nxoGm'],['April 21','1gS-MPNYfBzYm55eAd9gfCJdrDl-h5v_I'],['April 14','1L_SkPJvboUKaXphh98pqx6gUORAp_Aqu'],['April 7','1PjWp3a10rcAmRt-KZeyR_7kVqsNIvM6n']];
+
+const $=i=>document.getElementById(i), view=$('view'), q=$('q');
+const card=l=>`<a class="card" href="${l.u}" target="_blank" rel="noopener"><b>${l.t}</b><small>${l.d}</small></a>`;
+const groups=a=>[...new Set(L.filter(l=>l.a===a).map(l=>l.g))];
+const sec=(a,g,p='')=>`<section class="sec"><h2>${g}</h2>${p?`<p>${p}</p>`:''}<div class="grid">${L.filter(l=>l.a===a&&l.g===g).map(card).join('')}</div></section>`;
+const area=id=>AREAS.find(x=>x.id===id);
+
+const pages={
+ home:()=>`
+  <section class="sec"><h2>Quick actions</h2><p>The things people come here for most.</p>
+   <div class="quick">${L.filter(l=>l.q).map(l=>`<a href="${l.u}" target="_blank" rel="noopener">${l.t}<span aria-hidden="true">→</span></a>`).join('')}</div></section>
+  <div class="banner"><div><h2><span class="pill">Live</span>JAMES is now the Advancement CRM</h2><p>PANDA was retired on 7/31/26. Find logins, 15 quick reference guides and training recordings on the JAMES page.</p></div><a class="btn" href="#james">Go to JAMES</a></div>
+  <section class="sec"><h2>Browse by area</h2><div class="grid">${AREAS.map(x=>`<a class="card big" href="#${x.id}"><span class="tag">${L.filter(l=>l.a===x.id).length} resources</span><b>${x.name}</b><small>${x.lede}</small></a>`).join('')}</div></section>`,
+ gifts:()=>groups('gifts').map(g=>sec('gifts',g)).join('')+`<div class="note"><b>SNAC pipeline</b> is no longer active and has been removed.</div>`,
+ james:()=>groups('james').map(g=>sec('james',g, g==='Training recordings'?'Recordings live in Teams; you may need to request access the first time.':'')).join('')+
+  `<details><summary>Archive: SI weekly JAMES update emails (April–May)</summary><ul>${WK.map(w=>`<li><a href="${D+w[1]}/view" target="_blank" rel="noopener">JAMES weekly update – ${w[0]}</a></li>`).join('')}</ul></details>
+   <div class="note"><b>All quick reference guides</b> are also in the <a href="https://drive.google.com/drive/folders/1TRx85hvYX2wP5Yz5IJcmsW4Vm4edo81J" target="_blank" rel="noopener">JAMES QRG folder</a>. PANDA and PANDAlytics legacy access ended 7/31/26.</div>`,
+ tasks:()=>sec('tasks','Monday.com boards','Not sure which board? Start with the Operations team task board and we will route it.'),
+ collateral:()=>`<section class="sec"><h2>Flipbooks</h2><p>Need a new Flipbook or a change? Contact Advancement Operations.</p>
+  <div class="filters" role="group" aria-label="Filter by visibility">${['All','Public','Private'].map((f,i)=>`<button type="button" data-f="${f}" aria-pressed="${!i}">${f}</button>`).join('')}</div>
+  <table class="stack"><thead><tr><th>Program</th><th>Document</th><th>Sharing</th><th>Link</th></tr></thead><tbody id="fb"></tbody></table></section>`,
+ admin:()=>groups('admin').map(g=>sec('admin',g)).join('')
+};
+
+function fbRows(f){$('fb').innerHTML=FB.filter(r=>f==='All'||(f==='Public')===!!r[3]).map(r=>`<tr><td>${r[0]}</td><td>${r[1]}</td><td><span class="vis ${r[3]?'pub':'priv'}">${r[3]?'Public':'Private'}</span></td><td><a href="${FBU(r[2])}" target="_blank" rel="noopener">Open</a></td></tr>`).join('')}
+
+function nav(cur){$('nav').innerHTML=[{id:'home',name:'Home'},...AREAS].map(x=>`<a href="#${x.id}"${x.id===cur?' aria-current="page"':''}>${x.name}</a>`).join('')}
+
+function route(){
+ const id=pages[location.hash.slice(1)]?location.hash.slice(1):'home';
+ nav(id); q.value='';
+ const a=area(id);
+ $('h1').textContent=a?a.name:'How can we help you?';
+ $('lede').textContent=a?a.lede:'Every board, form, guide and login the Advancement team uses, in one place. Search, or pick an area above.';
+ view.innerHTML=pages[id]();
+ if(id==='collateral')fbRows('All');
+ if(id!=='home')scrollTo({top:0});
+}
+
+function search(){
+ const s=q.value.trim().toLowerCase();
+ if(!s){route();return}
+ const words=s.split(/\s+/);
+ const hit=L.filter(l=>{const h=(l.t+' '+l.d+' '+l.g+' '+l.k+' '+area(l.a).name).toLowerCase();return words.every(w=>h.includes(w))});
+ view.innerHTML=hit.length?AREAS.filter(x=>hit.some(l=>l.a===x.id)).map(x=>`<section class="sec"><h2>${x.name}</h2><div class="grid">${hit.filter(l=>l.a===x.id).map(l=>card({...l,d:l.g+' · '+l.d})).join('')}</div></section>`).join('')
+  :`<div class="empty">Nothing matches “${s.replace(/[&<>"']/g,'')}”. Try another word, or <a href="#contact">ask Advancement Operations</a>.</div>`;
+}
+
+$('pop').innerHTML=['new proposal','gift entry','travel','flipbook','stewardship'].map(p=>`<button type="button">${p}</button>`).join('');
+$('pop').addEventListener('click',e=>{if(e.target.tagName==='BUTTON'){q.value=e.target.textContent;search();q.focus()}});
+q.addEventListener('input',search);
+view.addEventListener('click',e=>{const b=e.target.closest('[data-f]');if(!b)return;document.querySelectorAll('[data-f]').forEach(x=>x.setAttribute('aria-pressed',x===b));fbRows(b.dataset.f)});
+addEventListener('keydown',e=>{if(e.key==='/'&&document.activeElement!==q){e.preventDefault();q.focus()}});
+addEventListener('hashchange',()=>{if(location.hash==='#contact')return;route()});
+addEventListener('claude:export',e=>e.detail.setRows('#view',L.map(l=>({Area:area(l.a).name,Group:l.g,Resource:l.t,Description:l.d,Link:l.u}))));
+route();
+}
+</script>
+</body>
+</html>
